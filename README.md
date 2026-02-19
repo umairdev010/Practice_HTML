@@ -1,8 +1,12 @@
+<div align="center">
+
 # 📘 HTML Complete Reference Guide
+</div>
 
 > *A single, beautifully documented HTML file covering every tag, attribute, and concept — built while learning web development from scratch.*
 
 <br>
+<div align="center">
 
 ![HTML5](https://img.shields.io/badge/HTML-5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![Beginner Friendly](https://img.shields.io/badge/Level-Beginner%20Friendly-4CAF50?style=for-the-badge)
@@ -10,6 +14,7 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 ---
+</div>
 
 ## 📖 About This Project
 
