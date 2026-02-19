@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<!-- 
+    DOCTYPE declaration: Tells the browser this is an HTML5 document.
+    Always write this at the very top — it's not a tag, it's an instruction.
+-->
+
+<html lang="en">
+<!-- 
+    <html> — Root element. Every HTML page starts and ends here.
+    Attributes:
+        lang="en" — Declares the language of the page (English).
+                    Helps screen readers and search engines. 
+-->
+
+<head>
+    <!-- 
+        <head> — Contains metadata (information about the page).
+        Nothing inside <head> is directly visible on the webpage.
+    -->
+
+    <meta charset="UTF-8">
+    <!-- 
+        <meta charset="UTF-8"> — Tells the browser to use UTF-8 encoding.
+        This supports almost all characters and symbols from every language.
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        <meta name="viewport"> — Makes the page responsive on mobile devices.
+        Attributes:
+            content="width=device-width" — Page width matches the device screen width.
+            initial-scale=1.0          — No zoom applied on first load.
+    -->
+
+    <meta name="description" content="A complete HTML reference guide for beginners">
+    <!-- 
+        <meta name="description"> — A short description of the page.
+        Attributes:
+            content — The actual description text.
+        Purpose: Used by search engines (Google) to show a snippet under your link.
+    -->
+
+    <meta name="author" content="Umair">
+    <!-- 
+        <meta name="author"> — Declares the author of the page.
+        Attribute: content — The author's name.
+    -->
+
+    <meta name="keywords" content="HTML, learning, tags, reference">
+    <!-- 
+        <meta name="keywords"> — Keywords for search engines (less used today).
+        Attribute: content — Comma-separated keywords.
+    -->
+
+    <title>HTML Complete Reference — For Learners</title>
+    <!-- 
+        <title> — Sets the page title shown in the browser tab.
+        Also used by search engines and bookmarks.
+    -->
+
+    <link rel="icon" href="https://fav.farm/📘" type="image/x-icon">
+    <!-- 
+        <link> — Links external resources to the HTML page. Self-closing tag.
+        Attributes:
+            rel  — Relationship between page and the linked file (e.g. "icon", "stylesheet").
+            href — URL/path of the linked resource.
+            type — MIME type of the linked file.
+        Here: sets the small icon shown in the browser tab (favicon).
+    -->
+
+    <style>
+        /* ======================================================
+           Internal CSS — Styles written directly inside <head>.
+           You can also link an external .css file using <link>.
+        ====================================================== */
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --bg:         #0f0f0f;
+            --surface:    #1a1a1a;
+            --surface2:   #242424;
+            --border:     #2e2e2e;
+            --accent:     #e8c547;
+            --accent2:    #5ec4ff;
+            --text:       #e8e4d9;
+            --muted:      #888;
+            --code-bg:    #141414;
+            --radius:     6px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        /* ── Header ─────────────────────────── */
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 40px 50px;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        .site-header p {
+            margin-top: 14px;
+            color: var(--muted);
+            font-weight: 300;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 22px;
+            background: var(--accent);
+            color: #000;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ── Layout ─────────────────────────── */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* ── Section Cards ──────────────────── */
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-icon {
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .section-body {
+            padding: 28px;
+        }
+
+        /* ── Demos ───────────────────────────── */
+        .demo-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 26px;
+            margin-top: 16px;
+        }
+
+        .demo-label {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        /* ── Code ────────────────────────────── */
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            overflow-x: auto;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85rem;
+            color: #a8d8a8;
+            margin-top: 14px;
+            white-space: pre;
+        }
+
+        code {
+            font-family: 'Source Code Pro', monospace;
+            background: var(--surface2);
+            color: var(--accent2);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+
+        /* ── Info boxes ──────────────────────── */
+        .info {
+            background: rgba(94, 196, 255, 0.07);
+            border-left: 3px solid var(--accent2);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 12px 18px;
+            margin-top: 12px;
+            font-size: 0.93rem;
+            color: #c0dde8;
+        }
+
+        .tip {
+            background: rgba(232, 197, 71, 0.07);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 12px 18px;
+            margin-top: 12px;
+            font-size: 0.93rem;
+            color: #e0d4a0;
+        }
+
+        /* ── Headings ────────────────────────── */
+        .demo-block h1 { font-size: 2rem;   color: var(--text); }
+        .demo-block h2 { font-size: 1.7rem; color: var(--text); }
+        .demo-block h3 { font-size: 1.4rem; color: var(--text); }
+        .demo-block h4 { font-size: 1.2rem; color: var(--text); }
+        .demo-block h5 { font-size: 1rem;   color: var(--text); }
+        .demo-block h6 { font-size: 0.85rem;color: var(--muted); }
+
+        /* ── Table ───────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.95rem;
+        }
+
+        caption {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        th {
+            background: var(--surface2);
+            color: var(--accent);
+            padding: 12px 16px;
+            text-align: left;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* ── Form ────────────────────────────── */
+        .form-group { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--accent2);
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="password"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            accent-color: var(--accent);
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+            margin-top: 8px;
+        }
+
+        button, input[type="submit"], input[type="reset"] {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--radius);
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.85; }
+
+        button.secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── Lists ───────────────────────────── */
+        .demo-block ol,
+        .demo-block ul,
+        .demo-block dl {
+            padding-left: 22px;
+        }
+
+        .demo-block li { margin-bottom: 5px; }
+
+        .demo-block dt {
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 8px;
+        }
+
+        .demo-block dd {
+            margin-left: 20px;
+            color: var(--muted);
+        }
+
+        /* ── Inline text ─────────────────────── */
+        mark { background: var(--accent); color: #000; padding: 0 3px; border-radius: 2px; }
+        del  { color: var(--muted); }
+        ins  { text-decoration: underline; color: #80d480; }
+        abbr { text-decoration: underline dotted; cursor: help; }
+        kbd  {
+            display: inline-block;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--border);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.82em;
+            color: var(--accent2);
+        }
+
+        blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 12px 20px;
+            margin: 0;
+            font-style: italic;
+            color: var(--muted);
+            background: var(--surface2);
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--accent2);
+            font-style: normal;
+        }
+
+        /* ── Media ───────────────────────────── */
+        .demo-block img {
+            max-width: 100%;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .demo-block audio,
+        .demo-block video {
+            width: 100%;
+            margin-top: 8px;
+            border-radius: var(--radius);
+        }
+
+        /* ── Details / Summary ───────────────── */
+        details {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 18px;
+            margin-top: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--accent);
+            list-style: none;
+        }
+
+        summary::before { content: '▶  '; font-size: 0.8em; }
+        details[open] summary::before { content: '▼  '; }
+
+        details p { margin-top: 10px; color: var(--muted); }
+
+        /* ── Progress / Meter ────────────────── */
+        progress, meter {
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            accent-color: var(--accent);
+        }
+
+        /* ── Iframe ──────────────────────────── */
+        iframe {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            height: 200px;
+            background: white;
+        }
+
+        /* ── Semantic layout demo ────────────── */
+        .semantic-demo {
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            overflow: hidden;
+        }
+
+        .sem-header { background: rgba(232,197,71,0.12); padding: 10px 16px; border-bottom: 1px dashed var(--border); }
+        .sem-nav    { background: rgba(94,196,255,0.08); padding: 8px 16px; border-bottom: 1px dashed var(--border); }
+        .sem-main   { display: flex; }
+        .sem-article{ background: rgba(128,212,128,0.07); padding: 10px 16px; flex: 1; border-right: 1px dashed var(--border); }
+        .sem-aside  { background: rgba(200,100,200,0.07); padding: 10px 16px; width: 140px; }
+        .sem-footer { background: rgba(255,255,255,0.03); padding: 8px 16px; border-top: 1px dashed var(--border); text-align: center; }
+
+        .sem-label  { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: var(--muted); }
+
+        /* ── Footer ──────────────────────────── */
+        .site-footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .site-footer span { color: var(--accent); }
+
+        /* ── Responsive ──────────────────────── */
+        @media (max-width: 600px) {
+            .container { padding: 30px 16px; }
+            .section-body { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         <body> — Everything visible on the page goes inside here.
+         The browser renders this section for users to see.
+    ============================================================ -->
+
+    <!-- ── Page Header ────────────────────────────────────────── -->
+    <header class="site-header">
+        <!-- 
+            <header> — Semantic tag. Represents the introductory 
+            section of a page or article. Not the same as <head>.
+        -->
+        <h1>HTML Complete Reference</h1>
+        <p>Every tag, attribute, and concept — explained with examples</p>
+        <span class="badge">HTML5 · Beginner Friendly</span>
+    </header>
+
+    <!-- ── Main Content ───────────────────────────────────────── -->
+    <main class="container">
+        <!-- 
+            <main> — Semantic tag. Holds the primary content of the page.
+            There should only be ONE <main> per page.
+        -->
+
+
+        <!-- ══════════════════════════════════════════════
+             1. HEADING TAGS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <!-- 
+                <section> — Semantic tag. Groups related content together.
+                Like a chapter in a book. Use multiple per page.
+            -->
+            <div class="section-header">
+                <span class="section-icon">📝</span>
+                <span class="section-title">1. Heading Tags — &lt;h1&gt; to &lt;h6&gt;</span>
+            </div>
+            <div class="section-body">
+                <p>Headings define the structure and importance of content — not just size. Use <code>h1</code> for the main title (only once), then <code>h2</code>, <code>h3</code>… for sub-sections. Search engines use headings to understand your page.</p>
+
+                <div class="demo-block">
+                    <div class="demo-label">Live Demo</div>
+                    <h1>Heading 1 — Main Title (use once)</h1>
+                    <h2>Heading 2 — Section Title</h2>
+                    <h3>Heading 3 — Sub-section</h3>
+                    <h4>Heading 4 — Sub-sub-section</h4>
+                    <h5>Heading 5 — Minor heading</h5>
+                    <h6>Heading 6 — Smallest heading</h6>
+                </div>
+
+                <div class="tip">💡 Tip: Use headings for <strong>meaning/hierarchy</strong>, not to make text bigger. Use CSS for sizing.</div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             2. PARAGRAPH & TEXT TAGS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📄</span>
+                <span class="section-title">2. Paragraph &amp; Text Formatting Tags</span>
+            </div>
+            <div class="section-body">
+
+                <div class="demo-block">
+                    <div class="demo-label">Paragraph — &lt;p&gt;</div>
+                    <p>This is a paragraph. The <code>&lt;p&gt;</code> tag creates a block of text. The browser automatically adds space before and after it. It is a <strong>block-level</strong> element, meaning it takes the full width.</p>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Text Formatting — Inline tags</div>
+
+                    <p><b>Bold using &lt;b&gt;</b> — Makes text bold. No special meaning.</p>
+                    <p><strong>Bold using &lt;strong&gt;</strong> — Makes text bold AND marks it as <em>important</em>. Preferred over &lt;b&gt; for meaning.</p>
+                    <p><i>Italic using &lt;i&gt;</i> — Just visual italics.</p>
+                    <p><em>Italic using &lt;em&gt;</em> — Italic with emphasis/meaning. Preferred over &lt;i&gt;.</p>
+                    <p><u>Underline using &lt;u&gt;</u> — Avoid for text; looks like a link. Use CSS instead.</p>
+                    <p><mark>Highlighted using &lt;mark&gt;</mark> — Highlights text like a yellow marker.</p>
+                    <p><del>Deleted using &lt;del&gt;</del> — Shows removed content (strikethrough).</p>
+                    <p><ins>Inserted using &lt;ins&gt;</ins> — Shows newly added content.</p>
+                    <p><small>Small using &lt;small&gt;</small> — Makes text slightly smaller (fine print).</p>
+                    <p>Superscript: E = mc<sup>2</sup> — <code>&lt;sup&gt;</code> raises text above baseline.</p>
+                    <p>Subscript: H<sub>2</sub>O — <code>&lt;sub&gt;</code> lowers text below baseline.</p>
+                    <p><code>Inline code using &lt;code&gt;</code> — For displaying code snippets inside text.</p>
+                    <p>Keyboard input: Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy — <code>&lt;kbd&gt;</code> represents keyboard input.</p>
+                    <p><abbr title="HyperText Markup Language">HTML</abbr> — <code>&lt;abbr title="..."&gt;</code> creates an abbreviation. Hover to see full form.</p>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Pre-formatted text — &lt;pre&gt;</div>
+                    <pre>
+    Dear Sir,
+         Thank you for your time.
+                 Yours sincerely,
+    Umair</pre>
+                    <div class="info">ℹ️ <code>&lt;pre&gt;</code> preserves whitespace and line breaks exactly as written. Great for poetry, code, or letters.</div>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Blockquote — &lt;blockquote&gt;</div>
+                    <blockquote>
+                        "The more that you read, the more things you will know. The more that you learn, the more places you'll go."
+                        <cite>— Dr. Seuss</cite>
+                    </blockquote>
+                    <!-- 
+                        <blockquote> — For long quotes from another source.
+                        Attribute: cite="URL" — URL of the source (optional).
+                        <cite> — Credits the source of a quote.
+                    -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             3. LINE BREAKS & HORIZONTAL RULES
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">↵</span>
+                <span class="section-title">3. Break &amp; Divider Tags</span>
+            </div>
+            <div class="section-body">
+                <div class="demo-block">
+                    <div class="demo-label">&lt;br&gt; — Line Break</div>
+                    <p>This is line one.<br>This is line two after a &lt;br&gt; tag.</p>
+                    <!-- 
+                        <br> — Inserts a single line break. Self-closing (no </br>).
+                        Use sparingly — prefer CSS margins for spacing.
+                    -->
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">&lt;hr&gt; — Horizontal Rule (Thematic Break)</div>
+                    <p>Section one content here.</p>
+                    <hr style="border-color: var(--border); margin: 14px 0;">
+                    <p>Section two content after the divider.</p>
+                    <!-- 
+                        <hr> — Draws a horizontal line. Self-closing.
+                        Represents a thematic break (topic change).
+                        Attributes you can set with CSS: color, width, height.
+                    -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             4. LINKS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🔗</span>
+                <span class="section-title">4. Anchor (Link) Tag — &lt;a&gt;</span>
+            </div>
+            <div class="section-body">
+
+                <div class="demo-block">
+                    <div class="demo-label">Link Attributes</div>
+
+                    <p style="margin-bottom:10px">
+                        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">
+                            Open YouTube in a new tab
+                        </a>
+                    </p>
+                    <p style="margin-bottom:10px">
+                        <a href="mailto:umair@example.com" style="color:var(--accent2)">Send an Email</a>
+                    </p>
+                    <p style="margin-bottom:10px">
+                        <a href="tel:+923001234567" style="color:var(--accent2)">Call: +92 300 123 4567</a>
+                    </p>
+                    <p>
+                        <a href="#section-forms" style="color:var(--accent2)">Jump to Forms (same page link)</a>
+                    </p>
+                </div>
+
+                <div class="info">
+                    <strong>Attributes of &lt;a&gt;:</strong><br>
+                    <code>href</code> — The destination URL or anchor. Required.<br>
+                    <code>target="_blank"</code> — Opens link in a new tab.<br>
+                    <code>target="_self"</code> — Opens in same tab (default).<br>
+                    <code>rel="noopener noreferrer"</code> — Security: prevents the new tab from accessing the parent page.<br>
+                    <code>href="mailto:..."</code> — Opens the user's email app.<br>
+                    <code>href="tel:..."</code> — Opens phone dialer on mobile.<br>
+                    <code>href="#id"</code> — Jumps to an element with that id on the same page.<br>
+                    <code>download</code> — Forces the browser to download the file instead of opening it.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             5. IMAGES
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🖼️</span>
+                <span class="section-title">5. Image Tag — &lt;img&gt;</span>
+            </div>
+            <div class="section-body">
+
+                <div class="demo-block">
+                    <div class="demo-label">Image with all important attributes</div>
+                    <img 
+                        src="https://st3.depositphotos.com/1005145/15351/i/450/depositphotos_153516954-stock-photo-summer-landscape-with-flowers-in.jpg" 
+                        alt="A beautiful summer landscape with flowers"
+                        width="500"
+                        loading="lazy"
+                        style="max-width:100%; border-radius:6px;">
+                </div>
+
+                <div class="info">
+                    <strong>Attributes of &lt;img&gt;:</strong><br>
+                    <code>src</code> — Source URL or file path of the image. Required.<br>
+                    <code>alt</code> — Alternative text shown if image fails to load. Also used by screen readers. Required for accessibility.<br>
+                    <code>width</code> / <code>height</code> — Set size in pixels. Helps browser reserve space before loading.<br>
+                    <code>loading="lazy"</code> — Delays loading until image is near the screen. Improves page speed.<br>
+                    <code>title</code> — Tooltip shown on hover.<br>
+                    Note: <code>&lt;img&gt;</code> is a self-closing (void) tag — no closing tag needed.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             6. LISTS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📋</span>
+                <span class="section-title">6. List Tags</span>
+            </div>
+            <div class="section-body">
+
+                <div class="demo-block">
+                    <div class="demo-label">Ordered List — &lt;ol&gt; (numbered)</div>
+                    <!-- 
+                        <ol> — Ordered list. Items have numbers.
+                        Attributes:
+                            type="1"  — Numbers (default)
+                            type="A"  — Capital letters
+                            type="a"  — Lowercase letters
+                            type="I"  — Roman numerals
+                            start="3" — Start counting from 3
+                            reversed  — Count down instead of up
+                    -->
+                    <ol type="1" start="1">
+                        <li>Wake up at 6 AM</li>
+                        <li>Read for 30 minutes</li>
+                        <li>Go to the market</li>
+                        <li>Go to the gym</li>
+                    </ol>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Unordered List — &lt;ul&gt; (bullets)</div>
+                    <!-- 
+                        <ul> — Unordered list. Items have bullets.
+                        CSS list-style-type: disc | circle | square | none
+                    -->
+                    <ul>
+                        <li>HTML — Structure</li>
+                        <li>CSS — Styling</li>
+                        <li>JavaScript — Interactivity</li>
+                    </ul>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Nested List (list inside a list)</div>
+                    <ul>
+                        <li>Frontend
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </li>
+                        <li>Backend
+                            <ul>
+                                <li>Node.js</li>
+                                <li>Python</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">Description List — &lt;dl&gt;</div>
+                    <!-- 
+                        <dl> — Description list.
+                        <dt> — Term (the word/title)
+                        <dd> — Definition (the explanation)
+                        Great for glossaries, FAQs, metadata.
+                    -->
+                    <dl>
+                        <dt>HTML</dt>
+                        <dd>HyperText Markup Language — the structure of web pages.</dd>
+                        <dt>CSS</dt>
+                        <dd>Cascading Style Sheets — the design and layout.</dd>
+                        <dt>JavaScript</dt>
+                        <dd>A programming language that adds interactivity.</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             7. TABLES
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📊</span>
+                <span class="section-title">7. Table Tags</span>
+            </div>
+            <div class="section-body">
+
+                <div class="info" style="margin-bottom:16px">
+                    <strong>Table structure:</strong> <code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> / <code>&lt;tfoot&gt;</code> → <code>&lt;tr&gt;</code> → <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code>
+                </div>
+
+                <table>
+                    <caption>Student Marks Sheet — Class 2024</caption>
+                    <!-- 
+                        <caption> — Title of the table. Placed right after <table>.
+                        
+                        TABLE ATTRIBUTES & TAGS:
+                        <table>  — Creates the table
+                        <thead>  — Groups header rows (semantic)
+                        <tbody>  — Groups body rows (semantic)
+                        <tfoot>  — Groups footer rows (totals etc.)
+                        <tr>     — Table Row
+                        <th>     — Table Header cell (bold, centered by default)
+                        <td>     — Table Data cell
+                        
+                        Important cell attributes:
+                            colspan="2" — Cell spans 2 columns horizontally
+                            rowspan="2" — Cell spans 2 rows vertically
+                    -->
+                    <thead>
+                        <tr>
+                            <th colspan="4">📚 Students Marks — All Subjects</th>
+                        </tr>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Marks / 100</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01</td>
+                            <td>Umair</td>
+                            <td>Mathematics</td>
+                            <td>89</td>
+                        </tr>
+                        <tr>
+                            <td>02</td>
+                            <td>Ali</td>
+                            <td>Science</td>
+                            <td>94</td>
+                        </tr>
+                        <tr>
+                            <td>03</td>
+                            <td>Sara</td>
+                            <td>English</td>
+                            <td>76</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3"><strong>Class Average</strong></td>
+                            <td><strong>86.3</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             8. FORMS & INPUTS
+        ══════════════════════════════════════════════ -->
+        <section class="section" id="section-forms">
+            <div class="section-header">
+                <span class="section-icon">📬</span>
+                <span class="section-title">8. Forms &amp; Input Tags</span>
+            </div>
+            <div class="section-body">
+
+                <div class="info" style="margin-bottom:16px">
+                    <strong>&lt;form&gt; attributes:</strong><br>
+                    <code>action="URL"</code> — Where to send the form data (server URL).<br>
+                    <code>method="GET"</code> — Data sent in the URL (visible, for search forms).<br>
+                    <code>method="POST"</code> — Data sent in request body (hidden, for sensitive data).<br>
+                    <code>enctype="multipart/form-data"</code> — Required when uploading files.
+                </div>
+
+                <form action="#" method="GET" class="demo-block">
+                    <div class="demo-label">Complete Form — All Input Types</div>
+
+                    <!-- TEXT INPUT -->
+                    <div class="form-group">
+                        <label for="fname">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fname" 
+                            name="fullname"
+                            placeholder="e.g. Umair Khan"
+                            maxlength="50"
+                            required>
+                        <!-- 
+                            <input> — Self-closing. Most versatile form element.
+                            Attributes:
+                                type="text"   — Single-line text input
+                                id            — Links to <label for="...">
+                                name          — Key sent to the server
+                                placeholder   — Grey hint text
+                                maxlength     — Max number of characters allowed
+                                minlength     — Min characters required
+                                required      — Field must be filled before submit
+                                readonly      — User can see but not edit
+                                disabled      — Greyed out, not submitted
+                                value="..."   — Pre-filled default value
+                                autocomplete  — Browser auto-fill on/off
+                        -->
+                    </div>
+
+                    <!-- EMAIL INPUT -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="umair@example.com" required>
+                        <!-- type="email" — Validates email format automatically -->
+                    </div>
+
+                    <!-- PASSWORD INPUT -->
+                    <div class="form-group">
+                        <label for="pass">Password</label>
+                        <input type="password" id="pass" name="password" placeholder="Min 8 characters" minlength="8">
+                        <!-- type="password" — Hides input characters -->
+                    </div>
+
+                    <!-- NUMBER INPUT -->
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="1" max="120" placeholder="25">
+                        <!-- 
+                            type="number" — Only accepts numbers.
+                            min / max — Sets allowed range.
+                            step — Increment amount (default 1).
+                        -->
+                    </div>
+
+                    <!-- DATE INPUT -->
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                        <!-- type="date" — Shows a date picker calendar -->
+                    </div>
+
+                    <!-- RANGE SLIDER -->
+                    <div class="form-group">
+                        <label for="skill">HTML Skill Level: <span id="skill-val">50</span>%</label>
+                        <input type="range" id="skill" name="skill" min="0" max="100" value="50"
+                            oninput="document.getElementById('skill-val').textContent = this.value">
+                        <!-- type="range" — Slider. Use min, max, value, step -->
+                    </div>
+
+                    <!-- SELECT DROPDOWN -->
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <!-- 
+                                <select> — Dropdown menu.
+                                <option> — Each choice.
+                                Attributes of <option>:
+                                    value   — Value sent to server.
+                                    selected — Pre-selects this option.
+                                    disabled — Greyed out, can't select.
+                                <optgroup> — Groups options under a label.
+                            -->
+                            <option value="" disabled selected>-- Select Country --</option>
+                            <optgroup label="Asia">
+                                <option value="pk">Pakistan</option>
+                                <option value="in">India</option>
+                                <option value="cn">China</option>
+                            </optgroup>
+                            <optgroup label="Europe">
+                                <option value="uk">United Kingdom</option>
+                                <option value="de">Germany</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- TEXTAREA -->
+                    <div class="form-group">
+                        <label for="msg">Message</label>
+                        <textarea id="msg" name="message" rows="4" cols="50" placeholder="Write your message here..."></textarea>
+                        <!-- 
+                            <textarea> — Multi-line text box.
+                            Attributes:
+                                rows  — Visible height in lines.
+                                cols  — Visible width in characters.
+                                resize — Control via CSS: resize: none;
+                        -->
+                    </div>
+
+                    <!-- CHECKBOXES -->
+                    <div class="form-group">
+                        <label>Interests (select all that apply)</label>
+                        <div style="margin-top:8px">
+                            <input type="checkbox" id="html" name="interest" value="html">
+                            <label for="html" style="display:inline; color:var(--text); font-weight:400">HTML</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="css" name="interest" value="css">
+                            <label for="css" style="display:inline; color:var(--text); font-weight:400">CSS</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="js" name="interest" value="js" checked>
+                            <label for="js" style="display:inline; color:var(--text); font-weight:400">JavaScript</label>
+                        </div>
+                        <!-- 
+                            type="checkbox" — Allows selecting multiple options.
+                            checked — Pre-checks the box by default.
+                        -->
+                    </div>
+
+                    <!-- RADIO BUTTONS -->
+                    <div class="form-group">
+                        <label>Experience Level</label>
+                        <div style="margin-top:8px">
+                            <input type="radio" id="beg" name="level" value="beginner" checked>
+                            <label for="beg" style="display:inline; color:var(--text); font-weight:400">Beginner</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="int" name="level" value="intermediate">
+                            <label for="int" style="display:inline; color:var(--text); font-weight:400">Intermediate</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="adv" name="level" value="advanced">
+                            <label for="adv" style="display:inline; color:var(--text); font-weight:400">Advanced</label>
+                        </div>
+                        <!-- 
+                            type="radio" — Allows selecting ONLY ONE from a group.
+                            All radio buttons with the same "name" form a group.
+                        -->
+                    </div>
+
+                    <!-- FILE UPLOAD -->
+                    <div class="form-group">
+                        <label for="resume">Upload Resume (PDF only)</label>
+                        <input type="file" id="resume" name="resume" accept=".pdf" style="color:var(--text)">
+                        <!-- 
+                            type="file" — File picker.
+                            accept=".pdf,.docx" — Limits file types.
+                            multiple — Allows picking multiple files.
+                        -->
+                    </div>
+
+                    <!-- HIDDEN INPUT -->
+                    <input type="hidden" name="form_version" value="1.0">
+                    <!-- type="hidden" — Not visible to user but sent with form data. Used for tracking. -->
+
+                    <!-- BUTTONS -->
+                    <div class="form-group" style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
+                        <button type="submit">Submit Form</button>
+                        <button type="reset" class="secondary">Reset</button>
+                        <button type="button" class="secondary" onclick="alert('Button clicked!')">Custom Button</button>
+                        <!-- 
+                            <button> attributes:
+                                type="submit" — Submits the form.
+                                type="reset"  — Clears all form fields.
+                                type="button" — Does nothing by default (used with JavaScript).
+                                disabled      — Greyed out, not clickable.
+                        -->
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             9. MEDIA TAGS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🎵</span>
+                <span class="section-title">9. Media Tags — Audio, Video, iframe</span>
+            </div>
+            <div class="section-body">
+
+                <div class="demo-block">
+                    <div class="demo-label">&lt;audio&gt; — Embed Audio</div>
+                    <audio controls>
+                        <source src="audio.mp3" type="audio/mpeg">
+                        <source src="audio.ogg" type="audio/ogg">
+                        Your browser does not support audio.
+                    </audio>
+                    <!-- 
+                        <audio> — Embeds audio.
+                        Attributes:
+                            controls — Shows play/pause/volume buttons.
+                            autoplay — Plays automatically on load (often blocked by browsers).
+                            loop     — Repeats the audio indefinitely.
+                            muted    — Starts muted.
+                            preload="auto|metadata|none" — How much to load before play.
+                        <source> — Provides multiple formats for compatibility.
+                    -->
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">&lt;video&gt; — Embed Video</div>
+                    <video controls width="500" poster="https://via.placeholder.com/500x280/1a1a1a/888?text=Video+Placeholder" style="max-width:100%">
+                        <source src="video.mp4" type="video/mp4">
+                        <source src="video.webm" type="video/webm">
+                        Your browser does not support video.
+                    </video>
+                    <!-- 
+                        <video> — Embeds video.
+                        Attributes:
+                            controls  — Shows video controls.
+                            width/height — Size of the video player.
+                            poster    — Image shown before video plays.
+                            autoplay  — Auto-play on load.
+                            loop      — Loops video.
+                            muted     — Required for autoplay in most browsers.
+                            preload   — How much to load in advance.
+                    -->
+                </div>
+
+                <div class="demo-block">
+                    <div class="demo-label">&lt;iframe&gt; — Embed another webpage</div>
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=74.3,31.5,74.4,31.6&layer=mapnik"
+                        title="OpenStreetMap — Lahore"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                    <!-- 
+                        <iframe> — Embeds another HTML page inside yours.
+                        Attributes:
+                            src           — URL of the page to embed.
+                            title         — Describes content (accessibility).
+                            width/height  — Size of the frame.
+                            loading="lazy"— Delays loading.
+                            allowfullscreen — Allows fullscreen (for maps/videos).
+                            sandbox       — Adds security restrictions.
+                    -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             10. DIV & SPAN
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📦</span>
+                <span class="section-title">10. Container Tags — &lt;div&gt; and &lt;span&gt;</span>
+            </div>
+            <div class="section-body">
+                <div class="demo-block">
+                    <div class="demo-label">div vs span</div>
+                    <div style="background:rgba(232,197,71,0.1); padding:14px; border-radius:6px; margin-bottom:10px">
+                        This is a <strong>&lt;div&gt;</strong> — a <strong>block-level</strong> container. It takes the full width of its parent. Used to group and style sections of content with CSS.
+                    </div>
+                    <p>This is a paragraph with a <span style="background:rgba(94,196,255,0.2); padding:2px 6px; border-radius:3px">&lt;span&gt; highlighted part</span> inside it. <code>&lt;span&gt;</code> is an <strong>inline</strong> container — it only wraps specific text within a line.</p>
+                </div>
+                <div class="tip">💡 Tip: Use <code>&lt;div&gt;</code> for layout sections. Use <code>&lt;span&gt;</code> to style a word or phrase inside a paragraph. Both have no visual meaning by themselves — they get meaning from CSS classes/IDs.</div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             11. SEMANTIC TAGS
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🧠</span>
+                <span class="section-title">11. Semantic HTML5 Tags</span>
+            </div>
+            <div class="section-body">
+                <p style="margin-bottom:16px">Semantic tags describe the <em>meaning</em> of content, not just its appearance. They help search engines, screen readers, and developers understand the structure of a page.</p>
+
+                <div class="semantic-demo">
+                    <div class="sem-header">
+                        <div class="sem-label">&lt;header&gt; — Page/section header, logo, nav title</div>
+                    </div>
+                    <div class="sem-nav">
+                        <div class="sem-label">&lt;nav&gt; — Navigation links (menu, breadcrumbs)</div>
+                    </div>
+                    <div class="sem-main">
+                        <div class="sem-article">
+                            <div class="sem-label">&lt;main&gt; → &lt;article&gt; — Primary content, blog post, news</div>
+                            <br>
+                            <div class="sem-label">&lt;section&gt; — A thematic section within main content</div>
+                        </div>
+                        <div class="sem-aside">
+                            <div class="sem-label">&lt;aside&gt; — Sidebar, ads, related links</div>
+                        </div>
+                    </div>
+                    <div class="sem-footer">
+                        <div class="sem-label">&lt;footer&gt; — Page/section footer, copyright, links</div>
+                    </div>
+                </div>
+
+                <div class="info" style="margin-top:16px">
+                    Other semantic tags: <code>&lt;article&gt;</code>, <code>&lt;time datetime="2024-01-01"&gt;</code>, <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code>, <code>&lt;address&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;summary&gt;</code> / <code>&lt;details&gt;</code>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             12. DETAILS & SUMMARY (Interactive)
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🔍</span>
+                <span class="section-title">12. Interactive: &lt;details&gt; &amp; &lt;summary&gt;</span>
+            </div>
+            <div class="section-body">
+                <details>
+                    <summary>What is HTML? (click to expand)</summary>
+                    <p>HTML stands for HyperText Markup Language. It is the standard language used to create and structure web pages using elements represented by tags.</p>
+                </details>
+                <details>
+                    <summary>What is the difference between &lt;div&gt; and &lt;section&gt;?</summary>
+                    <p><code>&lt;div&gt;</code> is a non-semantic container used purely for layout/styling. <code>&lt;section&gt;</code> is semantic and implies a thematically grouped content block — like a chapter.</p>
+                </details>
+                <!-- 
+                    <details> — Creates a collapsible/expandable section. No JS needed!
+                    Attribute: open — Makes it expanded by default.
+                    <summary> — The always-visible clickable title of <details>.
+                -->
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             13. PROGRESS & METER
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📈</span>
+                <span class="section-title">13. Progress &amp; Meter</span>
+            </div>
+            <div class="section-body">
+                <div class="demo-block">
+                    <div class="demo-label">&lt;progress&gt; — Task completion</div>
+                    <label>Course Completion: 65%</label>
+                    <progress value="65" max="100"></progress>
+                    <!-- 
+                        <progress> — Shows task progress.
+                        Attributes:
+                            value — Current value.
+                            max   — Maximum value.
+                        Without value: shows indeterminate (loading) animation.
+                    -->
+                </div>
+
+                <div class="demo-block" style="margin-top:14px">
+                    <div class="demo-label">&lt;meter&gt; — Scalar measurement (gauge)</div>
+                    <label>Disk Usage: 7GB of 10GB</label>
+                    <meter value="7" min="0" max="10" low="3" high="8" optimum="2"></meter>
+                    <!-- 
+                        <meter> — For a measurement within a known range.
+                        Attributes:
+                            value   — Current measurement.
+                            min/max — The full range.
+                            low     — Below this is "low" (yellow warning).
+                            high    — Above this is "high" (yellow warning).
+                            optimum — The ideal value (green zone).
+                    -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             14. CHARACTER ENTITIES
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🔤</span>
+                <span class="section-title">14. Character Entity References</span>
+            </div>
+            <div class="section-body">
+                <p style="margin-bottom:14px">Some characters are reserved in HTML (like <code>&lt;</code> and <code>&gt;</code>). Use entity references to display them safely.</p>
+
+                <div class="demo-block">
+                    <div class="demo-label">Common Entities</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Display</th>
+                                <th>Entity Name</th>
+                                <th>Entity Number</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>&lt;</td><td><code>&amp;lt;</code></td><td><code>&amp;#60;</code></td><td>Less than</td></tr>
+                            <tr><td>&gt;</td><td><code>&amp;gt;</code></td><td><code>&amp;#62;</code></td><td>Greater than</td></tr>
+                            <tr><td>&amp;</td><td><code>&amp;amp;</code></td><td><code>&amp;#38;</code></td><td>Ampersand</td></tr>
+                            <tr><td>&quot;</td><td><code>&amp;quot;</code></td><td><code>&amp;#34;</code></td><td>Double quote</td></tr>
+                            <tr><td>&nbsp;</td><td><code>&amp;nbsp;</code></td><td><code>&amp;#160;</code></td><td>Non-breaking space</td></tr>
+                            <tr><td>&copy;</td><td><code>&amp;copy;</code></td><td><code>&amp;#169;</code></td><td>Copyright ©</td></tr>
+                            <tr><td>&reg;</td><td><code>&amp;reg;</code></td><td><code>&amp;#174;</code></td><td>Registered ®</td></tr>
+                            <tr><td>&trade;</td><td><code>&amp;trade;</code></td><td><code>&amp;#8482;</code></td><td>Trademark ™</td></tr>
+                            <tr><td>&euro;</td><td><code>&amp;euro;</code></td><td><code>&amp;#8364;</code></td><td>Euro €</td></tr>
+                            <tr><td>&rarr;</td><td><code>&amp;rarr;</code></td><td><code>&amp;#8594;</code></td><td>Right arrow →</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             15. GLOBAL ATTRIBUTES
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">⚙️</span>
+                <span class="section-title">15. Global Attributes — Work on ANY tag</span>
+            </div>
+            <div class="section-body">
+                <div class="info">
+                    These attributes can be added to <strong>any</strong> HTML element:<br><br>
+                    <code>id="uniqueName"</code> — Unique identifier on the page. Used by CSS (#id) and JS.<br>
+                    <code>class="name"</code> — Group elements for CSS (.class) and JS.<br>
+                    <code>style="color:red"</code> — Inline CSS directly on the element.<br>
+                    <code>title="tooltip text"</code> — Shows tooltip text on hover.<br>
+                    <code>hidden</code> — Hides the element (like display:none).<br>
+                    <code>tabindex="1"</code> — Controls keyboard tab order.<br>
+                    <code>contenteditable="true"</code> — Makes element editable in the browser.<br>
+                    <code>draggable="true"</code> — Enables drag-and-drop (with JS).<br>
+                    <code>data-*="value"</code> — Custom data attribute. E.g. <code>data-user-id="42"</code>. Used by JS.<br>
+                    <code>lang="ur"</code> — Sets language for that specific element.<br>
+                    <code>spellcheck="true"</code> — Enables browser spell check on text inputs.
+                </div>
+
+                <div class="demo-block" style="margin-top:16px">
+                    <div class="demo-label">contenteditable — Click and type below!</div>
+                    <p contenteditable="true" 
+                       style="border:1px dashed var(--border); padding:12px; border-radius:6px; outline:none; min-height:50px"
+                       title="This paragraph is editable!">
+                        Click here and start typing — this paragraph is editable thanks to <code>contenteditable="true"</code>!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════════
+             16. BLOCK vs INLINE
+        ══════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">↔️</span>
+                <span class="section-title">16. Block-level vs Inline Elements</span>
+            </div>
+            <div class="section-body">
+                <div class="demo-block">
+                    <div class="demo-label">Block elements — each starts on a new line</div>
+                    <div style="background:rgba(232,197,71,0.1); padding:8px; margin-bottom:6px; border-radius:4px; font-size:0.9rem">Block 1 — &lt;div&gt;</div>
+                    <div style="background:rgba(232,197,71,0.1); padding:8px; border-radius:4px; font-size:0.9rem">Block 2 — &lt;div&gt;</div>
+                    <div class="tip" style="margin-top:12px">Block elements: <code>div, p, h1-h6, ul, ol, li, table, form, header, section, article, main, footer, nav, aside, blockquote, pre, hr</code></div>
+                </div>
+
+                <div class="demo-block" style="margin-top:14px">
+                    <div class="demo-label">Inline elements — sit side by side</div>
+                    <span style="background:rgba(94,196,255,0.15); padding:4px 8px; border-radius:4px">span</span>
+                    <a href="#" style="color:var(--accent2); background:rgba(94,196,255,0.1); padding:4px 8px; border-radius:4px; margin-left:6px">a (link)</a>
+                    <strong style="background:rgba(94,196,255,0.1); padding:4px 8px; border-radius:4px; margin-left:6px">strong</strong>
+                    <em style="background:rgba(94,196,255,0.1); padding:4px 8px; border-radius:4px; margin-left:6px">em</em>
+                    <code style="margin-left:6px">code</code>
+                    <div class="tip" style="margin-top:12px">Inline elements: <code>span, a, strong, em, b, i, u, img, input, label, button, code, small, sup, sub, mark, abbr, kbd</code></div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <!-- End of <main> -->
+
+    <!-- ── Page Footer ─────────────────────────────────── -->
+    <footer class="site-footer">
+        <!-- 
+            <footer> — Semantic tag. Contains closing info:
+            copyright, author, links, contact info.
+        -->
+        <p>Made with ❤️ while learning HTML &nbsp;·&nbsp; <span>&copy; 2024 Umair</span></p>
+        <p style="margin-top:6px; font-size:0.78rem">
+            Keep practicing — every tag you learn brings you closer to building real websites.
+        </p>
+    </footer>
+
+</body>
+<!-- End of <body> — no visible content should go after this -->
+
+</html>
+<!-- End of <html> — always the last line of the file -->
